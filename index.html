@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Anotações — Congresso 2026 | Felicidade Eterna</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --paper: #ffffff;
+  --ink: #24312e;
+  --muted: #66736f;
+  --line: #d9dedb;
+  --accent: #335f52;
+  --accent-soft: #e7efeb;
+  --focus: #1f5e9c;
+  --shadow: 0 8px 28px rgba(33,48,43,.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.topbar-inner {
+  max-width: 980px; margin: auto; padding: 10px 16px;
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.brand { font-weight: 800; margin-right: auto; font-size: .96rem; }
+.save-status { font-size: .84rem; color: var(--muted); margin-right: 8px; }
+.btn {
+  border: 1px solid #bfcac5; background: #fff; color: var(--ink);
+  padding: 9px 12px; border-radius: 10px; font-weight: 650;
+}
+.btn:hover { background: #f2f6f4; }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.danger { color: #8b2828; border-color: #d8b4b4; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 70px; }
+.hero {
+  background: linear-gradient(135deg, #edf3ee, #fbf5ec);
+  border: 1px solid var(--line); border-radius: 20px;
+  padding: 26px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: .02em; }
+.hero .subtitle { margin: 0; font-weight: 700; color: var(--accent); }
+.hero .source { color: var(--muted); font-size: .9rem; margin-top: 9px; }
+.quick {
+  margin-top: 18px; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+}
+.tip {
+  background: rgba(255,255,255,.85); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px; font-size: .92rem;
+}
+.tip b { display:block; margin-bottom: 3px; }
+.profile, .event-box {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px; margin-top: 18px; box-shadow: var(--shadow);
+}
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+label.field { display:block; }
+.field span { display:block; font-weight:750; font-size:.9rem; margin-bottom:5px; }
+input[type=text], input[type=number], textarea {
+  width:100%; border:1px solid #bec8c4; border-radius:10px; padding:11px 12px;
+  background:#fff; color:var(--ink);
+}
+textarea { resize: vertical; min-height: 84px; }
+input:focus, textarea:focus {
+  outline: 3px solid rgba(31,94,156,.16); border-color: var(--focus);
+}
+.nav-days {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 14px;
+}
+.day-btn {
+  border:2px solid var(--line); background:#fff; border-radius:14px; padding:13px 8px;
+  font-weight:850; font-size:1rem; text-align:center; text-decoration:none; color:var(--ink);
+  display:block;
+}
+.day-btn { border-color:var(--day-color); box-shadow: inset 0 -4px 0 var(--day-color); }
+.day { display:block; scroll-margin-top:72px; margin-top:24px; }
+.backtop { margin:18px 0 30px; text-align:right; }
+.backtop a { color:var(--accent); font-weight:750; text-decoration:none; }
+.day-head {
+  border-left: 7px solid var(--day-color);
+  background: #fff; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
+  border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.day-head h2 { margin:0 0 4px; font-size:1.6rem; }
+.day-head p { margin:0; color:var(--muted); }
+.session-title {
+  margin: 26px 0 10px; font-size: 1.05rem; letter-spacing:.08em;
+  color: var(--day-color);
+}
+.talk {
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  margin:12px 0; overflow:hidden; box-shadow: 0 4px 14px rgba(33,48,43,.04);
+}
+.talk-head {
+  padding:16px 18px; display:grid; grid-template-columns:70px 1fr; gap:12px;
+  border-bottom:1px solid #edf0ee;
+}
+.time {
+  font-size:1.08rem; font-weight:900; color:var(--day-color);
+}
+.kind {
+  display:inline-block; font-size:.72rem; font-weight:850; text-transform:uppercase;
+  letter-spacing:.06em; color:var(--day-color); margin-bottom:4px;
+}
+.talk h3 { margin:0; font-size:1.08rem; }
+.refs { margin-top:5px; color:var(--muted); font-size:.88rem; }
+.talk-body { padding:16px 18px 19px; }
+.review {
+  background: var(--accent-soft); border-left:4px solid var(--accent);
+  padding:12px 13px; border-radius:9px; margin-bottom:14px;
+}
+.review b { display:block; margin-bottom:3px; }
+.fields { display:grid; gap:12px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.note-title { font-weight:800; font-size:.9rem; margin-bottom:5px; display:block; }
+.helper { color:var(--muted); font-size:.78rem; margin-top:3px; }
+.small textarea { min-height:72px; }
+.medium textarea { min-height:95px; }
+.large textarea { min-height:125px; }
+.optional {
+  background:#fafbfa; border:1px dashed #c7cfcb; border-radius:12px; padding:12px;
+}
+.event-box h3, .profile h3 { margin-top:0; }
+.footer-note {
+  margin-top:25px; color:var(--muted); font-size:.84rem; text-align:center;
+}
+kbd {
+  font-family:inherit; background:#eef1ef; border:1px solid #d7ddda;
+  padding:1px 5px; border-radius:5px;
+}
+@media (max-width:720px) {
+  .quick, .grid2, .grid3, .two { grid-template-columns:1fr; }
+  .topbar-inner { gap:6px; }
+  .brand { width:100%; }
+  .save-status { margin-right:auto; }
+  .btn { padding:9px 10px; }
+  .talk-head { grid-template-columns:58px 1fr; padding:14px; }
+  .talk-body { padding:14px; }
+  .hero { padding:20px; }
+}
+@media print {
+  body { background:#fff; font-size:10pt; }
+  .topbar, .nav-days, .quick, .footer-note { display:none !important; }
+  .wrap { max-width:none; padding:0; }
+  .hero { box-shadow:none; border:none; padding:0 0 12px; }
+  .profile, .event-box, .talk { box-shadow:none; break-inside:avoid; }
+  .day { display:block !important; }
+  .day + .day { page-break-before:always; }
+  textarea { min-height:68px !important; }
+}
+
+@media (max-width:720px) {
+  .nav-days { position:sticky; top:92px; z-index:20; background:var(--bg); padding:8px 0; }
+  .day-btn { font-size:.86rem; padding:11px 4px; }
+}
+
+
+.save-status {
+  font-weight: 750;
+  white-space: nowrap;
+}
+.storage-warning {
+  border: 2px solid #d3a24a !important;
+  background: #fff8e8 !important;
+}
+.security-box {
+  margin-top: 26px;
+}
+.security-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--accent);
+  padding: 2px 0;
+}
+.security-help {
+  color: var(--muted);
+  font-size: .9rem;
+}
+.security-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width:720px) {
+  .topbar-inner {
+    flex-wrap: nowrap;
+  }
+  .brand {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .save-status {
+    margin: 0;
+    font-size: .78rem;
+    flex: 0 0 auto;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Caderno do Congresso 2026</div>
+    <div class="save-status" id="saveStatus" aria-live="polite">Preparando salvamento...</div>
+  </div>
+</div>
+
+<main class="wrap" id="inicio">
+  <section class="hero">
+    <div class="subtitle">CONGRESSO DE 2026 DAS TESTEMUNHAS DE JEOVÁ</div>
+    <h1>FELICIDADE ETERNA</h1>
+    <p class="source">Caderno pessoal de anotações para acompanhar o Congresso de 2026.</p>
+    <div class="quick">
+      <div class="tip"><b>1. Abra sempre pelo mesmo link</b>No iPhone, prefira Safari; no Android, Chrome.</div>
+      <div class="tip"><b>2. Escreva normalmente</b>As anotações são salvas automaticamente enquanto você digita.</div>
+      <div class="tip"><b>3. Pode fechar quando terminar</b>Ao voltar ao mesmo link neste aparelho e navegador, suas anotações reaparecem.</div>
+    </div>
+  </section>
+
+  <section class="event-box storage-warning" id="storageWarning" hidden>
+    <h3>O navegador bloqueou o salvamento</h3>
+    <p style="margin-bottom:0">Abra este link no Safari (iPhone/iPad) ou Chrome (Android) fora do modo anônimo/privado.</p>
+  </section>
+
+  <section class="profile">
+    <h3>Meu congresso</h3>
+    <div class="grid3">
+      <label class="field"><span>Nome</span><input type="text" data-key="meta_nome" placeholder="Seu nome"></label>
+      <label class="field"><span>Congregação</span><input type="text" data-key="meta_congregacao" placeholder="Nome da congregação"></label>
+      <label class="field"><span>Local / cidade</span><input type="text" data-key="meta_local" placeholder="Local do congresso"></label>
+    </div>
+  </section>
+
+  <nav class="nav-days" aria-label="Dias do congresso"><a class="day-btn" style="--day-color:#b85b38" href="#sexta">SEXTA-FEIRA</a><a class="day-btn" style="--day-color:#4e7c51" href="#sabado">SÁBADO</a><a class="day-btn" style="--day-color:#3d7085" href="#domingo">DOMINGO</a></nav>
+  
+    <section class="day" id="sexta" style="--day-color:#b85b38">
+      <div class="day-head">
+        <h2>SEXTA-FEIRA</h2>
+        <p>“Felizes os que têm consciência de sua necessidade espiritual” — Mateus 5:3</p>
+      </div>
+      
+    <section class="event-box">
+      <h3>Informações do dia</h3>
+      <div class="grid3">
+        <label class="field"><span>Assistência — manhã</span><input type="number" inputmode="numeric" data-key="sexta_assist_manha" placeholder="Ex.: 2450"></label>
+        <label class="field"><span>Assistência — tarde</span><input type="number" inputmode="numeric" data-key="sexta_assist_tarde" placeholder="Ex.: 2510"></label>
+        <label class="field"><span>Anúncios extras</span><textarea data-key="sexta_anuncios" placeholder="Anúncios, orientações, mudanças..."></textarea></label>
+      </div>
+    </section>
+    <h3 class="session-title">MANHÃ</h3>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Discurso de abertura</div>
+          <h3>Felicidade sem fim — Sonho ou realidade?</h3>
+          <div class="refs">Salmo 16:11; 100:2</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que argumento do discurso mostrou de forma mais convincente que a felicidade eterna é uma realidade, e não apenas um desejo humano?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_0_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_0_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_0_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_0_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_0_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">10:10</div>
+        <div>
+          <div class="kind">Vídeo principal</div>
+          <h3>A História e o Ministério de Jesus: Episódio 4 — ‘Foi Por Isso Que Eu Vim’</h3>
+          <div class="refs">Mateus 4:23-25; 8:1-4, 14-17; 9:1-17; 12:1-21; Marcos 1:21–3:19; Lucas 4:31-44; 5:12–6:16; João 5:1-47</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que atitude ou ação de Jesus neste episódio me ajudou a entender melhor por que ele veio à Terra?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_1_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_1_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_1_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_1_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_1_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:15</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Ele mesmo levou nossas doenças”</h3>
+          <div class="refs">Mateus 8:16, 17; Salmo 32:1, 2; Isaías 53:4, 5</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como o cumprimento dessa profecia em Jesus fortalece minha confiança no que ele fará pela humanidade?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_2_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_2_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_2_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_2_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_2_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:15</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Não discutirá, nem gritará”</h3>
+          <div class="refs">Mateus 12:15-21; Isaías 42:1-4</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que aspecto da maneira de Jesus tratar as pessoas mostrou o cumprimento dessa profecia, e como posso imitá-lo?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_3_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_3_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_3_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_3_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_3_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:15</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Nada lhes falava sem ilustração”</h3>
+          <div class="refs">Mateus 13:34, 35; Salmo 78:2</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que ilustração de Jesus apresentada no discurso tornou uma verdade espiritual especialmente clara ou memorável para mim?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_4_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_4_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_4_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_4_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_4_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><h3 class="session-title">TARDE</h3>
+    <article class="talk medium">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>O que Jesus ensinou sobre o sábado?</h3>
+          <div class="refs">Mateus 12:1-14; João 5:1-17</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que princípio Jesus destacou ao lidar com o sábado, e como ele nos ajuda a evitar uma visão rígida da adoração?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_5_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_5_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_5_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_5_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_5_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">2:10</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Imite aqueles que apoiaram Jesus! — Os apóstolos</h3>
+          <div class="refs">Lucas 6:13, 15, 16</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>O que no exemplo dos apóstolos mostra como podemos apoiar lealmente a obra de Jesus hoje?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_6_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_6_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_6_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_6_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_6_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">2:10</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Imite aqueles que apoiaram Jesus! — Muitas mulheres</h3>
+          <div class="refs">Mateus 27:55; Marcos 15:40; Lucas 8:1-3</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>De que maneira essas mulheres apoiaram Jesus, e que forma de apoio eu poderia imitar hoje?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_7_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_7_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_7_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_7_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_7_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">3:00</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>“Felizes os que lavam as suas vestes compridas”</h3>
+          <div class="refs">Apocalipse 7:9, 10, 13-15; 22:14; João 5:24-29</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>O que significa manter as “vestes” limpas, e que escolha concreta pode me ajudar a fazer isso?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sexta_8_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sexta_8_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sexta_8_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sexta_8_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sexta_8_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><div class="backtop"><a href="#inicio">↑ Voltar aos dias</a></div></section>
+
+    <section class="day" id="sabado" style="--day-color:#4e7c51">
+      <div class="day-head">
+        <h2>SÁBADO</h2>
+        <p>“Há mais felicidade em dar do que em receber” — Atos 20:35</p>
+      </div>
+      
+    <section class="event-box">
+      <h3>Informações do dia</h3>
+      <div class="grid3">
+        <label class="field"><span>Assistência — manhã</span><input type="number" inputmode="numeric" data-key="sabado_assist_manha" placeholder="Ex.: 2450"></label>
+        <label class="field"><span>Assistência — tarde</span><input type="number" inputmode="numeric" data-key="sabado_assist_tarde" placeholder="Ex.: 2510"></label>
+        <label class="field"><span>Anúncios extras</span><textarea data-key="sabado_anuncios" placeholder="Anúncios, orientações, mudanças..."></textarea></label>
+      </div>
+    </section>
+    <section class="event-box">
+      <h3>Batismo — sábado</h3>
+      <div class="grid3">
+        <label class="field"><span>Total de batizados</span><input type="number" inputmode="numeric" data-key="sabado_total_batizados" placeholder="Quantidade total"></label>
+        <label class="field"><span>Batizados da minha congregação</span><input type="number" inputmode="numeric" data-key="sabado_qtd_congregacao" placeholder="Quantidade"></label>
+        <label class="field"><span>Quem foi batizado na congregação?</span><textarea data-key="sabado_nomes_batizados" placeholder="Nomes"></textarea></label>
+      </div>
+      <label class="field" style="margin-top:12px"><span>Algo marcante do discurso de batismo ou do momento</span><textarea data-key="sabado_batismo_obs" placeholder="Uma ideia, experiência ou sentimento que quero lembrar..."></textarea></label>
+    </section>
+    <h3 class="session-title">MANHÃ</h3>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>“Ele abriu a boca e começou a ensiná-los”</h3>
+          <div class="refs">Mateus 5:1, 2</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que característica do modo de ensinar de Jesus posso aplicar quando explico uma verdade bíblica a alguém?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_0_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_0_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_0_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_0_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_0_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">9:50</div>
+        <div>
+          <div class="kind">Vídeo principal</div>
+          <h3>A História e o Ministério de Jesus: Episódio 5 — ‘Maravilhados com Seu Modo de Ensinar’</h3>
+          <div class="refs">Mateus 5:3–7:29; Lucas 6:17-49</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que aspecto do modo de ensinar de Jesus mais me impressionou e eu gostaria de imitar?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_1_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_1_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_1_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_1_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_1_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">10:35</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>O que pode nos impedir de ser felizes?</h3>
+          <div class="refs">Lucas 6:24-26</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que atitude ou objetivo pode parecer trazer felicidade, mas na verdade pode enfraquecê-la?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_2_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_2_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_2_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_2_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_2_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk medium">
+      <header class="talk-head">
+        <div class="time">10:50</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>Consegue ver o princípio por trás da lei?</h3>
+          <div class="refs">Mateus 5:17-48</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que exemplo do discurso mostrou a diferença entre apenas obedecer a uma regra e entender o princípio por trás dela?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_3_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_3_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_3_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_3_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_3_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:15</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições da terra de Jesus — Sal e luz</h3>
+          <div class="refs">Mateus 5:13-16</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que característica do sal ou da luz tornou a ilustração de Jesus mais significativa para mim?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_4_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_4_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_4_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_4_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_4_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:15</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições da terra de Jesus — Plantas e animais</h3>
+          <div class="refs">Gênesis 1:28, 29; Mateus 6:19, 26, 28; 7:6, 10, 15, 16</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que detalhe da criação Jesus transformou em uma lição, e que aplicação prática posso tirar dele?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_5_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_5_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_5_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_5_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_5_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk medium">
+      <header class="talk-head">
+        <div class="time">11:40</div>
+        <div>
+          <div class="kind">Batismo</div>
+          <h3>“Seu Pai, que observa em secreto, o recompensará”</h3>
+          <div class="refs">Mateus 6:6</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como lembrar que Jeová vê o que fazemos em secreto pode fortalecer minha motivação para servi-lo?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_6_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_6_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_6_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_6_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_6_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><h3 class="session-title">TARDE</h3>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os que têm consciência de sua necessidade espiritual”</h3>
+          <div class="refs">Mateus 5:3</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>O que me ajuda a continuar consciente da minha necessidade espiritual, mesmo quando a vida parece estar indo bem?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_7_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_7_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_7_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_7_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_7_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os que choram”</h3>
+          <div class="refs">Mateus 5:4</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Em que sentido alguém que “chora” pode ser feliz, e que consolo Jeová oferece?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_8_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_8_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_8_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_8_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_8_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os de temperamento brando”</h3>
+          <div class="refs">Mateus 5:5</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como a brandura demonstrada em uma situação difícil pode revelar força, e não fraqueza?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_9_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_9_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_9_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_9_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_9_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os que têm fome e sede de justiça”</h3>
+          <div class="refs">Mateus 5:6</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como posso perceber se meu desejo pela justiça de Jeová continua realmente forte?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_10_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_10_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_10_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_10_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_10_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os misericordiosos”</h3>
+          <div class="refs">Mateus 5:7</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que forma concreta de misericórdia posso demonstrar, especialmente quando seria mais fácil apenas julgar?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_11_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_11_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_11_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_11_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_11_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os puros de coração”</h3>
+          <div class="refs">Mateus 5:8</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>O que significa proteger a pureza do coração além de simplesmente evitar uma conduta errada?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_12_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_12_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_12_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_12_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_12_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os pacificadores”</h3>
+          <div class="refs">Mateus 5:9</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Qual é a diferença entre apenas evitar conflito e agir ativamente como pacificador?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_13_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_13_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_13_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_13_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_13_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “Os que são perseguidos por causa da justiça”</h3>
+          <div class="refs">Mateus 5:10</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>O que pode nos ajudar a não interpretar oposição como sinal de que Jeová deixou de nos apoiar?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_14_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_14_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_14_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_14_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_14_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>“Felizes...” — “São vocês quando as pessoas os insultam”</h3>
+          <div class="refs">Mateus 5:11, 12</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como posso proteger minha alegria quando sou mal interpretado ou insultado por causa da minha fé?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_15_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_15_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_15_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_15_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_15_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk medium">
+      <header class="talk-head">
+        <div class="time">3:30</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>“Por que estão ansiosos?”</h3>
+          <div class="refs">Mateus 6:19-33</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que raciocínio de Jesus pode me ajudar a diferenciar preocupação responsável de ansiedade que rouba minha paz?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_16_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_16_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_16_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_16_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_16_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">3:55</div>
+        <div>
+          <div class="kind">Discurso</div>
+          <h3>“Entrem pelo portão estreito”</h3>
+          <div class="refs">Mateus 7:1-5, 12-14, 16-18, 24-27</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que escolha apresentada no discurso mostra, na prática, o que significa continuar no caminho estreito?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="sabado_17_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="sabado_17_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="sabado_17_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="sabado_17_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="sabado_17_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><div class="backtop"><a href="#inicio">↑ Voltar aos dias</a></div></section>
+
+    <section class="day" id="domingo" style="--day-color:#3d7085">
+      <div class="day-head">
+        <h2>DOMINGO</h2>
+        <p>“Felizes são os olhos de vocês porque veem e os seus ouvidos porque ouvem” — Mateus 13:16</p>
+      </div>
+      
+    <section class="event-box">
+      <h3>Informações do dia</h3>
+      <div class="grid3">
+        <label class="field"><span>Assistência — manhã</span><input type="number" inputmode="numeric" data-key="domingo_assist_manha" placeholder="Ex.: 2450"></label>
+        <label class="field"><span>Assistência — tarde</span><input type="number" inputmode="numeric" data-key="domingo_assist_tarde" placeholder="Ex.: 2510"></label>
+        <label class="field"><span>Anúncios extras</span><textarea data-key="domingo_anuncios" placeholder="Anúncios, orientações, mudanças..."></textarea></label>
+      </div>
+    </section>
+    <h3 class="session-title">MANHÃ</h3>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições das ilustrações de Jesus — Quatro tipos de solo</h3>
+          <div class="refs">Mateus 13:18-23</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que característica do “solo” eu preciso cultivar ou proteger para continuar receptivo à palavra do Reino?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_0_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_0_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_0_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_0_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_0_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições das ilustrações de Jesus — Trigo e joio</h3>
+          <div class="refs">Mateus 13:24-30</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que lição dessa ilustração me ajuda a ter paciência com o tempo e o modo de Jeová julgar?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_1_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_1_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_1_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_1_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_1_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições das ilustrações de Jesus — Grão de mostarda</h3>
+          <div class="refs">Mateus 13:31, 32</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Como essa ilustração mostra que algo aparentemente pequeno pode produzir resultados muito maiores do que esperamos?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_2_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_2_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_2_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_2_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_2_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições das ilustrações de Jesus — Fermento</h3>
+          <div class="refs">Mateus 13:33</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que aspecto do fermento ajuda a entender como a influência do Reino pode agir de modo gradual, mas profundo?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_3_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_3_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_3_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_3_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_3_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">9:40</div>
+        <div>
+          <div class="kind">Série de discursos</div>
+          <h3>Lições das ilustrações de Jesus — Rede de arrasto</h3>
+          <div class="refs">Mateus 13:47-50</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que aspecto dessa ilustração reforça a necessidade de deixar o julgamento final nas mãos de Jeová e de Jesus?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_4_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_4_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_4_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_4_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_4_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">11:10</div>
+        <div>
+          <div class="kind">Discurso para o público</div>
+          <h3>Você encontrou o tesouro! — O que vai fazer agora?</h3>
+          <div class="refs">Mateus 13:44-46</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que decisão ou prioridade mostra que eu realmente considero o Reino um tesouro de valor incomparável?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_5_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_5_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_5_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_5_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_5_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk small">
+      <header class="talk-head">
+        <div class="time">11:40</div>
+        <div>
+          <div class="kind">Resumo</div>
+          <h3>Resumo de A Sentinela</h3>
+          
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Qual foi a ideia do estudo de A Sentinela que eu mais quero levar comigo depois deste congresso?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_6_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_6_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_6_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_6_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_6_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><h3 class="session-title">TARDE</h3>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">1:50</div>
+        <div>
+          <div class="kind">Vídeo principal</div>
+          <h3>A História e o Ministério de Jesus: Episódio 6 — “O Senhor É Aquele Que Vem?”</h3>
+          <div class="refs">Mateus 8:5-13; 11:2-30; 12:22–13:53; Marcos 3:19–4:34; Lucas 7:1–8:21</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Que evidência ou atitude de Jesus neste episódio fortaleceu minha convicção sobre quem ele realmente é?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_7_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_7_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_7_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_7_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_7_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk medium">
+      <header class="talk-head">
+        <div class="time">2:45</div>
+        <div>
+          <div class="kind">Revisão</div>
+          <h3>O que você aprendeu?</h3>
+          
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Quais três ideias deste congresso eu gostaria de explicar a alguém com minhas próprias palavras?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_8_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_8_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_8_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_8_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_8_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="talk large">
+      <header class="talk-head">
+        <div class="time">2:55</div>
+        <div>
+          <div class="kind">Discurso final</div>
+          <h3>“Felizes são os olhos de vocês porque veem”</h3>
+          <div class="refs">Mateus 7:1-5; 13:16, 17; Lucas 6:46-49; 10:21; João 17:6; Tiago 1:22-25</div>
+        </div>
+      </header>
+      <div class="talk-body">
+        <div class="review"><b>Pergunta de revisão</b>Depois de tudo o que vi e ouvi neste congresso, que mudança concreta mostrará que eu não apenas ouvi, mas coloquei em prática?</div>
+        <div class="fields">
+          <label class="field">
+            <span class="note-title">Minha resposta à pergunta de revisão</span>
+            <textarea data-key="domingo_9_revisao" placeholder="Responda com suas palavras. Qual foi o ponto central?"></textarea>
+          </label>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Experiência interessante citada</span>
+              <textarea data-key="domingo_9_experiencia" placeholder="Quem? O que aconteceu? Qual foi a lição?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Texto bíblico + aplicação diferente</span>
+              <textarea data-key="domingo_9_texto" placeholder="Texto: ...  |  Aplicação: ..."></textarea>
+            </label>
+          </div>
+          <div class="two">
+            <label class="field">
+              <span class="note-title">Ilustração usada + aplicação</span>
+              <textarea data-key="domingo_9_ilustracao" placeholder="Ilustração: ...  |  O que ela ajudou a entender?"></textarea>
+            </label>
+            <label class="field">
+              <span class="note-title">Outras anotações</span>
+              <textarea data-key="domingo_9_livre" placeholder="Ideias, frases, referências, algo para pesquisar depois..."></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </article><div class="backtop"><a href="#inicio">↑ Voltar aos dias</a></div></section>
+
+  <section class="event-box">
+    <h3>Resumo geral do congresso</h3>
+    <div class="grid2">
+      <label class="field"><span>Melhor ideia que quero lembrar</span><textarea data-key="geral_melhor_ideia" placeholder="Uma ideia que quero levar comigo..."></textarea></label>
+      <label class="field"><span>Aplicação pessoal principal</span><textarea data-key="geral_aplicacao" placeholder="O que quero colocar em prática..."></textarea></label>
+    </div>
+    <label class="field" style="margin-top:12px"><span>Outras observações gerais</span><textarea data-key="geral_outros" placeholder="Pessoas que encontrei, algo marcante, lembretes..."></textarea></label>
+  </section>
+
+  <section class="event-box security-box">
+    <details>
+      <summary>Opções de segurança e impressão</summary>
+      <p class="security-help">Não é preciso usar estas opções no dia a dia. Elas servem apenas como segurança extra.</p>
+      <div class="security-actions">
+        <button class="btn" type="button" onclick="downloadBackup()">Exportar backup</button>
+        <button class="btn" type="button" onclick="document.getElementById('restoreFile').click()">Importar backup</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+        <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </details>
+  </section>
+
+  <p class="footer-note">
+    Suas anotações ficam neste aparelho e navegador. Não use navegação anônima/privada e evite limpar os dados do navegador durante o congresso.
+  </p>
+</main>
+
+<script>
+const saveStatus = document.getElementById('saveStatus');
+const storageWarning = document.getElementById('storageWarning');
+
+const STORAGE_KEY = 'congresso2026_felicidade_eterna_v1';
+const DB_NAME = 'Congresso2026Notas';
+const DB_STORE = 'estado';
+const DB_KEY = 'principal';
+
+let saveTimer = null;
+let dbPromise = null;
+
+function setStatus(text, warning = false) {
+  if (!saveStatus) return;
+  saveStatus.textContent = text;
+  saveStatus.style.color = warning ? '#9b5e00' : '';
+}
+
+function collectState() {
+  const fields = {};
+  document.querySelectorAll('[data-key]').forEach(el => {
+    fields[el.dataset.key] = el.value;
+  });
+  return {
+    version: 1,
+    savedAt: new Date().toISOString(),
+    fields
+  };
+}
+
+function applyState(state) {
+  if (!state || !state.fields) return;
+  for (const [key, value] of Object.entries(state.fields)) {
+    const selector = '[data-key="' + CSS.escape(key) + '"]';
+    const el = document.querySelector(selector);
+    if (el) el.value = value ?? '';
+  }
+}
+
+function localStorageWorks() {
+  try {
+    const k = '__congresso2026_test__';
+    localStorage.setItem(k, '1');
+    const ok = localStorage.getItem(k) === '1';
+    localStorage.removeItem(k);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+
+  dbPromise = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('IndexedDB indisponível'));
+      return;
+    }
+
+    const req = indexedDB.open(DB_NAME, 1);
+
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE);
+      }
+    };
+
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('Falha ao abrir banco'));
+  });
+
+  return dbPromise;
+}
+
+async function idbSave(state) {
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, 'readwrite');
+      tx.objectStore(DB_STORE).put(state, DB_KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function idbLoad() {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(DB_STORE, 'readonly');
+      const req = tx.objectStore(DB_STORE).get(DB_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+async function saveNow() {
+  const state = collectState();
+  let localOk = false;
+
+  if (localStorageWorks()) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localOk = true;
+    } catch (e) {}
+  }
+
+  // Mirror in IndexedDB as a second local copy.
+  const idbOk = await idbSave(state);
+
+  if (localOk || idbOk) {
+    setStatus('✓ Salvo');
+    return true;
+  }
+
+  setStatus('⚠ Não salvo', true);
+  if (storageWarning) storageWarning.hidden = false;
+  return false;
+}
+
+function scheduleSave() {
+  setStatus('Salvando…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 180);
+}
+
+async function loadSavedState() {
+  let state = null;
+
+  if (localStorageWorks()) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch (e) {}
+  }
+
+  if (!state) {
+    state = await idbLoad();
+  }
+
+  if (state) {
+    applyState(state);
+  }
+}
+
+async function requestPersistence() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      await navigator.storage.persist();
+    }
+  } catch (e) {}
+}
+
+async function init() {
+  await loadSavedState();
+
+  document.querySelectorAll('[data-key]').forEach(el => {
+    el.addEventListener('input', scheduleSave);
+    el.addEventListener('change', scheduleSave);
+  });
+
+  // Ask for stronger persistence after the user's first interaction.
+  document.addEventListener('pointerdown', requestPersistence, { once: true });
+
+  // Extra saves when leaving the page.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveNow();
+  });
+  window.addEventListener('pagehide', () => saveNow());
+
+  const hasStorage = localStorageWorks() || ('indexedDB' in window);
+  if (hasStorage) {
+    setStatus('✓ Salvamento automático');
+  } else {
+    setStatus('⚠ Salvamento bloqueado', true);
+    if (storageWarning) storageWarning.hidden = false;
+  }
+}
+
+function downloadBackup() {
+  const state = collectState();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'backup_caderno_congresso_2026.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function restoreBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const state = JSON.parse(reader.result);
+      if (!state || !state.fields) throw new Error('Arquivo inválido');
+      applyState(state);
+      await saveNow();
+      alert('Backup importado com sucesso.');
+    } catch (e) {
+      alert('Não foi possível importar este backup.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+init();
+</script>
+</body>
+</html>
