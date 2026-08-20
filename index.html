@@ -212,6 +212,45 @@ kbd {
   }
 }
 
+
+.preserve-box {
+  margin-top: 28px;
+  border: 2px solid #bfd3ca !important;
+  background: #f8fbf9 !important;
+}
+.preserve-box h3 { margin-bottom: 6px; }
+.preserve-intro { color: var(--muted); margin-top: 0; }
+.preserve-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+}
+.preserve-help {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.preserve-help p { margin: 6px 0; }
+@media (max-width:720px) {
+  .preserve-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .preserve-actions .btn {
+    width: 100%;
+    padding: 12px 14px;
+  }
+}
+@media print {
+  .preserve-box { display:none !important; }
+  textarea, input[type=text], input[type=number] {
+    overflow: visible !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1759,22 +1798,41 @@ kbd {
     <label class="field" style="margin-top:12px"><span>Outras observações gerais</span><textarea data-key="geral_outros" placeholder="Pessoas que encontrei, algo marcante, lembretes..."></textarea></label>
   </section>
 
-  <section class="event-box security-box">
-    <details>
-      <summary>Opções de segurança e impressão</summary>
-      <p class="security-help">Não é preciso usar estas opções no dia a dia. Elas servem apenas como segurança extra.</p>
-      <div class="security-actions">
-        <button class="btn" type="button" onclick="downloadBackup()">Exportar backup</button>
-        <button class="btn" type="button" onclick="document.getElementById('restoreFile').click()">Importar backup</button>
-        <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
-        <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
-      </div>
-    </details>
+  
+  <section class="event-box" style="border-left:5px solid #3d7085">
+    <h3 style="margin-bottom:6px">Lembrete para o fim do congresso</h3>
+    <p style="margin:0">
+      Antes de fechar o caderno no domingo, recomendamos usar <b>Gerar PDF</b> e/ou
+      <b>Salvar cópia de segurança</b>. Assim, suas anotações continuam disponíveis mesmo meses depois.
+    </p>
+  </section>
+
+  <section class="event-box preserve-box">
+    <h3>Proteja suas anotações</h3>
+    <p class="preserve-intro">
+      O salvamento automático é suficiente para o uso normal. Mas, como você pode querer rever estas anotações
+      meses depois, recomendamos guardar uma cópia ao final de cada dia e, principalmente, no domingo.
+    </p>
+
+    <div class="preserve-actions">
+      <button class="btn primary" type="button" onclick="generatePDF()">Gerar PDF</button>
+      <button class="btn" type="button" onclick="downloadBackup()">Salvar cópia de segurança</button>
+      <button class="btn" type="button" onclick="document.getElementById('restoreFile').click()">Restaurar anotações</button>
+      <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+    </div>
+
+    <div class="preserve-help">
+      <p><b>Gerar PDF:</b> cria uma versão para leitura e arquivo. No celular, escolha “Salvar como PDF” ou equivalente.</p>
+      <p><b>Salvar cópia de segurança:</b> guarda um pequeno arquivo que permite recuperar os campos editáveis depois.</p>
+      <p><b>Restaurar anotações:</b> escolha uma cópia de segurança anterior e o caderno será preenchido novamente.</p>
+    </div>
   </section>
 
   <p class="footer-note">
-    Suas anotações ficam neste aparelho e navegador. Não use navegação anônima/privada e evite limpar os dados do navegador durante o congresso.
+    As anotações automáticas ficam neste aparelho e navegador. Para preservá-las por muitos meses,
+    guarde também um PDF ou uma cópia de segurança.
   </p>
+
 </main>
 
 <script>
@@ -1966,12 +2024,44 @@ async function init() {
   }
 }
 
+
+function expandFieldsForPrint() {
+  document.querySelectorAll('textarea').forEach(el => {
+    if (!el.dataset.oldHeight) el.dataset.oldHeight = el.style.height || '';
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 72) + 'px';
+  });
+}
+
+function restoreFieldsAfterPrint() {
+  document.querySelectorAll('textarea').forEach(el => {
+    el.style.height = el.dataset.oldHeight || '';
+    delete el.dataset.oldHeight;
+  });
+}
+
+function generatePDF() {
+  saveNow();
+  expandFieldsForPrint();
+  setTimeout(() => {
+    window.print();
+    setTimeout(restoreFieldsAfterPrint, 1200);
+  }, 120);
+}
+
+window.addEventListener('beforeprint', expandFieldsForPrint);
+window.addEventListener('afterprint', restoreFieldsAfterPrint);
+
 function downloadBackup() {
   const state = collectState();
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'backup_caderno_congresso_2026.json';
+  const now = new Date();
+  const stamp = now.getFullYear() + '-' +
+    String(now.getMonth()+1).padStart(2,'0') + '-' +
+    String(now.getDate()).padStart(2,'0');
+  a.download = 'Caderno_Congresso_2026_copia_de_seguranca_' + stamp + '.json';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1989,9 +2079,9 @@ function restoreBackup(event) {
       if (!state || !state.fields) throw new Error('Arquivo inválido');
       applyState(state);
       await saveNow();
-      alert('Backup importado com sucesso.');
+      alert('Anotações restauradas com sucesso. O caderno foi preenchido novamente.');
     } catch (e) {
-      alert('Não foi possível importar este backup.');
+      alert('Não foi possível restaurar este arquivo. Escolha uma cópia de segurança criada por este caderno.');
     }
     event.target.value = '';
   };
